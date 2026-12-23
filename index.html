@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rah’s Al Ghul Records — Official Site</title>
+  <link rel="icon" type="image/png" href="assets/logo/rag-logo-white.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="top-bar">
+    <a href="#home" class="brand">
+      <img src="assets/logo/rag-logo-white.png" alt="Rah's Al Ghul Records" class="nav-logo" />
+      <span>RAH’S AL GHUL</span>
+    </a>
+
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+
+    <nav id="nav-links" class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#releases">Releases</a>
+      <a href="#artists">Artists</a>
+      <a href="#shop">Shop</a>
+      <a href="#media">Media</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button id="cart-btn" class="cart-btn" type="button" aria-label="Open Cart">
+      Bag (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero">
+      <img
+        src="assets/logo/rag-hero-beats.jpg"
+        onerror="this.style.display='none'"
+        alt="Rah's Al Ghul Beats Backdrop"
+        class="hero-bg"
+      />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <img src="assets/logo/rag-logo-white.png" alt="Rah's Al Ghul Records" class="hero-emblem" />
+        <p class="hero-sub">Cultivating authentic artistry, sonic innovation, and long-term creative growth.</p>
+        <div class="hero-actions">
+          <a
+            href="https://open.spotify.com/artist/2tznbPMCxi7oMIRIIJ2Wlb?si=pwcQF8TFTMKk-HlWaTzXSg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-green"
+          >Stream Releases</a>
+          <a href="#shop" class="btn-outline">Shop Merch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Releases -->
+    <section id="releases" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>NEW RELEASES</h2>
+          <div class="filter-row">
+            <a href="#singles-section" class="filter-btn active">Singles</a>
+            <a href="#eps-section" class="filter-btn">EPs / Albums</a>
+          </div>
+        </div>
+
+        <div id="singles-section" class="release-group">
+          <h3 class="group-subtitle">Singles</h3>
+          <div id="singles-grid" class="releases-grid"></div>
+        </div>
+
+        <div id="eps-section" class="release-group">
+          <h3 class="group-subtitle">EPs / Albums</h3>
+          <div id="eps-grid" class="releases-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini Audio Preview Bar -->
+    <div id="audio-bar" class="audio-bar hidden">
+      <div class="audio-meta">
+        <strong id="player-title">Track Title</strong>
+        <span id="player-artist">Artist</span>
+      </div>
+      <div class="audio-controls">
+        <button id="player-toggle" class="btn-green btn-sm">Pause</button>
+        <div class="progress-wrap"><div id="player-progress" class="progress-fill"></div></div>
+        <button id="player-close" class="icon-btn" aria-label="Close Player">✕</button>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="section section-alt">
+      <div class="container narrow">
+        <h2>ABOUT RAH’S AL GHUL RECORDS</h2>
+        <div class="green-rule"></div>
+        <p class="lead">
+          Rah’s Al Ghul Records is an independent music label focused on cultivating authentic artistry, sonic innovation, and long-term creative growth. Built on a foundation of creative freedom and strategic vision, the label empowers artists to develop their own voice while delivering music that resonates across cultures and genres.
+        </p>
+        <div class="mv-grid">
+          <div class="mv-card">
+            <h3>Mission</h3>
+            <p>To develop and empower artists to create authentic, genre-defining music while maintaining ownership of their voice and identity.</p>
+          </div>
+          <div class="mv-card">
+            <h3>Vision</h3>
+            <p>To become a globally recognized creative powerhouse known for originality, cultural influence, and artist-first development.</p>
+          </div>
+        </div>
+        <div class="values-row">
+          <span>Authenticity</span>
+          <span>Creative Freedom</span>
+          <span>Excellence</span>
+          <span>Collaboration</span>
+          <span>Cultural Awareness</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Artists & Leadership Roster -->
+    <section id="artists" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>ROSTER &amp; LEADERSHIP</h2>
+        </div>
+        <div id="roster-grid" class="roster-grid"></div>
+      </div>
+    </section>
+
+    <!-- Merch Shop -->
+    <section id="shop" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>OFFICIAL MERCH STORE</h2>
+        </div>
+        <div id="shop-grid" class="shop-grid"></div>
+      </div>
+    </section>
+
+    <!-- Media: Videos & Photos -->
+    <section id="media" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>VIDEOS &amp; PHOTOS</h2>
+          <div class="filter-row">
+            <button id="tab-photos" class="filter-btn active" data-media-tab="photos" type="button">Photos</button>
+            <button id="tab-videos" class="filter-btn" data-media-tab="videos" type="button">Videos</button>
+          </div>
+        </div>
+        <div id="media-stage" class="media-grid"></div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>ACHIEVEMENTS &amp; MILESTONES</h2>
+        </div>
+        <div id="achievements-grid" class="achievements-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container narrow">
+        <h2>CONTACT &amp; BOOKINGS</h2>
+        <div class="green-rule"></div>
+        <p class="muted">Reach out for bookings, features, beats, press, or merch inquiries.</p>
+        <p class="contact-phone">
+          <a href="tel:+256789851387">+256 789 851387</a> /
+          <a href="tel:+256787658349">+256 787 658349</a>
+        </p>
+        <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="contact-form">
+          <input type="text" name="name" placeholder="Your Name / Brand" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <select name="subject" required>
+            <option value="" disabled selected>Select inquiry type...</option>
+            <option value="Booking / Live Show">Booking / Live Show</option>
+            <option value="Beat Licensing">Beat Licensing</option>
+            <option value="Collaboration / Feature">Collaboration / Feature</option>
+            <option value="Merch Order">Merch Order</option>
+            <option value="Press / Media">Press / Media</option>
+          </select>
+          <textarea name="message" rows="4" placeholder="Write your message..." required></textarea>
+          <button type="submit" class="btn-green">Send Message</button>
+          <p id="form-status" class="muted"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo/rag-logo-white.png" alt="Rah's Al Ghul Records" class="footer-logo" />
+        <div>
+          <strong>RAH’S AL GHUL RECORDS</strong>
+          <p class="muted">www.ragbeatsUG.com</p>
+          <p class="muted">+256 789 851387 / +256 787 658349</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#releases">Releases</a>
+        <a href="#artists">Roster</a>
+        <a href="#shop">Shop</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="muted">© 2026 Rah’s Al Ghul Records. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Media Lightbox Viewer -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Media Viewer">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close Viewer">✕</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous">‹</button>
+    <div id="lightbox-content" class="lightbox-content"></div>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next">›</button>
+  </div>
+
+  <!-- Roster Bio Modal -->
+  <div id="bio-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="bio-close" class="modal-close" aria-label="Close">✕</button>
+      <img id="bio-photo" class="modal-photo hidden" src="" alt="" />
+      <p id="bio-role" class="eyebrow"></p>
+      <h3 id="bio-name"></h3>
+      <p id="bio-text" class="modal-text"></p>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Shopping Bag">
+    <div class="cart-head">
+      <h3>Your Bag</h3>
+      <button id="cart-close" class="icon-btn" aria-label="Close Cart">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-foot">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cart-total-price">UGX 0</strong>
+      </div>
+      <button id="checkout-whatsapp" class="btn-green full">Order via WhatsApp</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
