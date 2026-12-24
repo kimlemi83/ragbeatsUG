@@ -13,7 +13,7 @@ const RELEASES = [
     title: "Emiliana",
     artist: "Rah's Al Ghul & BLCKLYT",
     type: "Single",
-    cover: "assets/logo/rag-logo-white.png",
+    cover: "assets/cover-art/Emiliana - Cover art.jpg",
     audio: "assets/audio/Emiliana - Rah's Al Ghul & BLCKLYT.mp3"
   },
   {
@@ -27,7 +27,7 @@ const RELEASES = [
     title: "Lost Soul",
     artist: "Rah's Al Ghul & BLCKLYT",
     type: "Single",
-    cover: "assets/logo/rag-logo-white.png",
+    cover: "assets/cover-art/LOST SOUL ARTWORK.png",
     audio: "assets/audio/Lost Soul - Rah's Al Ghul & BLCKLYT.mp3"
   },
   {
@@ -63,25 +63,26 @@ const RELEASES = [
 // 2. Roster Data
 const ROSTER = [
   {
-    name: "Rah’s Al Ghul",
+    name: "Rah's Al Ghul",
     role: "CEO | Producer | Creative Director",
     photo: "assets/roster/rahs-al-ghul.jpg",
-    bio: "Founder and CEO of Rah’s Al Ghul Records, a seasoned producer and self-taught multi-instrumentalist with over a decade of experience in music creation. Prioritizes artist development and authenticity, ensuring every release reflects a genuine and uncompromised voice."
+    bio: "Founder and CEO of Rah's Al Ghul Records, a seasoned producer and self-taught multi-instrumentalist with over a decade of experience in music creation. Prioritizes artist development and authenticity, ensuring every release reflects a genuine and uncompromised voice."
   },
   {
     name: "Isaiah Levert",
     role: "COO | Head of Operations",
     photo: "assets/roster/isaiah-levert.jpg",
-    bio: "Brings extensive experience in sales, marketing, and business strategy. Oversees day-to-day operations, ensuring releases, campaigns, and internal systems run smoothly while shaping the label’s commercial direction."
+    bio: "Brings extensive experience in sales, marketing, and business strategy. Oversees day-to-day operations, ensuring releases, campaigns, and internal systems run smoothly while shaping the label's commercial direction."
   },
   {
     name: "BLCKLYT",
     role: "A&R | Recording Artist",
-    photo: "assets/roster/blcklyt.jpg",
+    photo: "assets/gallery/photos/BLCKLYT - HEADSHOT (HERO).png",
+    frameMode: "contain",
     bio: "With over a decade of experience and official releases dating back to 2017, BLCKLYT operates across hip-hop, rap, Afrobeats, and Amapiano. Manages artist relationships, collaborations, marketing, and PR for the label."
   },
   {
-    name: "Sun’Smokk",
+    name: "Sun'Smokk",
     role: "Recording Artist",
     photo: "assets/roster/sunsmokk.jpg",
     bio: "Recognized for sharp lyricism, poetic depth, and an intellectual approach to hip-hop. Emphasizes storytelling, wordplay, and layered expression while exploring Afrobeats influences."
@@ -122,8 +123,8 @@ const MEDIA_VIDEOS = [
 ];
 
 const ACHIEVEMENTS = [
-  { stat: "5× Nominated", label: "Rah’s Al Ghul & BLCKLYT — 2026 UG HipHop Awards (multiple categories)" },
-  { stat: "Producer of the Year", label: "Rah’s Al Ghul — 2026 UG HipHop Awards Nominee" },
+  { stat: "5× Nominated", label: "Rah's Al Ghul & BLCKLYT — 2026 UG HipHop Awards (multiple categories)" },
+  { stat: "Producer of the Year", label: "Rah's Al Ghul — 2026 UG HipHop Awards Nominee" },
   { stat: "10+ Yrs", label: "Production & Creative Experience" },
   { stat: "5", label: "Core Artists & Executives" },
   { stat: "3+", label: "Languages (EN, LG, FR, SW)" },
@@ -151,15 +152,14 @@ function buildReleaseCard(r) {
   `;
 }
 
-document.getElementById("singles-grid").innerHTML = RELEASES
-  .filter((r) => r.type === "Single")
-  .map(buildReleaseCard)
-  .join("");
-
-document.getElementById("eps-grid").innerHTML = RELEASES
-  .filter((r) => r.type === "EP")
-  .map(buildReleaseCard)
-  .join("");
+const singlesGrid = document.getElementById("singles-grid");
+const epsGrid = document.getElementById("eps-grid");
+if (singlesGrid) {
+  singlesGrid.innerHTML = RELEASES.filter((r) => r.type === "Single").map(buildReleaseCard).join("");
+}
+if (epsGrid) {
+  epsGrid.innerHTML = RELEASES.filter((r) => r.type === "EP").map(buildReleaseCard).join("");
+}
 
 // Audio Preview Player
 const audio = new Audio();
@@ -174,72 +174,95 @@ document.addEventListener("click", (e) => {
   const btn = e.target.closest(".release-play");
   if (!btn) return;
   audio.src = btn.dataset.src;
-  playerTitle.textContent = btn.dataset.title;
-  playerArtist.textContent = btn.dataset.artist;
-  audioBar.classList.remove("hidden");
+  if (playerTitle) playerTitle.textContent = btn.dataset.title;
+  if (playerArtist) playerArtist.textContent = btn.dataset.artist;
+  audioBar?.classList.remove("hidden");
   audio.play().catch(() => {});
-  playerToggle.textContent = "Pause";
+  if (playerToggle) playerToggle.textContent = "Pause";
 });
 
 playerToggle?.addEventListener("click", () => {
-  if (audio.paused) { audio.play(); playerToggle.textContent = "Pause"; }
-  else { audio.pause(); playerToggle.textContent = "Play"; }
+  if (audio.paused) {
+    audio.play().catch(() => {});
+    playerToggle.textContent = "Pause";
+  } else {
+    audio.pause();
+    playerToggle.textContent = "Play";
+  }
 });
 playerClose?.addEventListener("click", () => {
-  audio.pause(); audioBar.classList.add("hidden");
+  audio.pause();
+  audioBar?.classList.add("hidden");
 });
 audio.addEventListener("timeupdate", () => {
   const pct = Math.min((audio.currentTime / 60) * 100, 100);
-  playerProgress.style.width = `${pct}%`;
-  if (audio.currentTime >= 60) { audio.pause(); audio.currentTime = 0; playerToggle.textContent = "Play"; }
+  if (playerProgress) playerProgress.style.width = `${pct}%`;
+  if (audio.currentTime >= 60) {
+    audio.pause();
+    audio.currentTime = 0;
+    if (playerToggle) playerToggle.textContent = "Play";
+  }
 });
 
 // Render Roster + Bio Modal with Photo
 const rosterGrid = document.getElementById("roster-grid");
-rosterGrid.innerHTML = ROSTER.map((m, idx) => `
-  <div class="roster-card" data-idx="${idx}">
-    <p class="eyebrow">${m.role.split("|")[0].trim()}</p>
-    <h3>${m.name}</h3>
-    <p>${m.role}</p>
-  </div>
-`).join("");
-
 const bioModal = document.getElementById("bio-modal");
 const bioPhoto = document.getElementById("bio-photo");
-rosterGrid.addEventListener("click", (e) => {
-  const card = e.target.closest(".roster-card");
-  if (!card) return;
-  const m = ROSTER[Number(card.dataset.idx)];
-  document.getElementById("bio-role").textContent = m.role;
-  document.getElementById("bio-name").textContent = m.name;
-  document.getElementById("bio-text").textContent = m.bio;
+const bioRole = document.getElementById("bio-role");
+const bioName = document.getElementById("bio-name");
+const bioText = document.getElementById("bio-text");
 
-  if (m.photo) {
-    bioPhoto.src = encodeURI(m.photo);
-    bioPhoto.alt = m.name;
-    bioPhoto.classList.remove("hidden");
-    bioPhoto.onerror = () => bioPhoto.classList.add("hidden");
-  } else {
-    bioPhoto.classList.add("hidden");
-  }
+if (rosterGrid) {
+  rosterGrid.innerHTML = ROSTER.map((m, idx) => `
+    <div class="roster-card" data-idx="${idx}">
+      <p class="eyebrow">${m.role.split("|")[0].trim()}</p>
+      <h3>${m.name}</h3>
+      <p>${m.role}</p>
+    </div>
+  `).join("");
 
-  bioModal.classList.remove("hidden");
+  rosterGrid.addEventListener("click", (e) => {
+    const card = e.target.closest(".roster-card");
+    if (!card || !bioModal) return;
+    const m = ROSTER[Number(card.dataset.idx)];
+    if (!m) return;
+    if (bioRole) bioRole.textContent = m.role;
+    if (bioName) bioName.textContent = m.name;
+    if (bioText) bioText.textContent = m.bio;
+
+    if (bioPhoto && m.photo) {
+      bioPhoto.classList.toggle("portrait-crop", m.frameMode !== "contain");
+      bioPhoto.onload = () => bioPhoto.classList.remove("hidden");
+      bioPhoto.onerror = () => bioPhoto.classList.add("hidden");
+      bioPhoto.src = encodeURI(m.photo);
+      bioPhoto.alt = m.name;
+      bioPhoto.classList.remove("hidden");
+    } else if (bioPhoto) {
+      bioPhoto.classList.add("hidden");
+    }
+
+    bioModal.classList.remove("hidden");
+  });
+}
+document.getElementById("bio-close")?.addEventListener("click", () => bioModal?.classList.add("hidden"));
+bioModal?.addEventListener("click", (e) => {
+  if (e.target === bioModal) bioModal.classList.add("hidden");
 });
-document.getElementById("bio-close")?.addEventListener("click", () => bioModal.classList.add("hidden"));
-bioModal?.addEventListener("click", (e) => { if (e.target === bioModal) bioModal.classList.add("hidden"); });
 
 // Render Shop & Cart
 const shopGrid = document.getElementById("shop-grid");
-shopGrid.innerHTML = PRODUCTS.map((p) => `
-  <article class="product-card">
-    <div class="product-img"><img src="${encodeURI(p.image)}" alt="${p.name}" /></div>
-    <div class="product-body">
-      <h3>${p.name}</h3>
-      <p class="product-price">UGX ${p.price.toLocaleString()}</p>
-      <button class="btn-green btn-sm add-cart" data-id="${p.id}">Add to Bag</button>
-    </div>
-  </article>
-`).join("");
+if (shopGrid) {
+  shopGrid.innerHTML = PRODUCTS.map((p) => `
+    <article class="product-card">
+      <div class="product-img"><img src="${encodeURI(p.image)}" alt="${p.name}" /></div>
+      <div class="product-body">
+        <h3>${p.name}</h3>
+        <p class="product-price">UGX ${p.price.toLocaleString()}</p>
+        <button class="btn-green btn-sm add-cart" data-id="${p.id}">Add to Bag</button>
+      </div>
+    </article>
+  `).join("");
+}
 
 let cart = [];
 const cartCount = document.getElementById("cart-count");
@@ -248,7 +271,8 @@ const cartItems = document.getElementById("cart-items");
 const cartTotal = document.getElementById("cart-total-price");
 
 function updateCart() {
-  cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+  if (cartCount) cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+  if (!cartItems || !cartTotal) return;
   if (!cart.length) {
     cartItems.innerHTML = `<p class="muted">Your bag is empty.</p>`;
     cartTotal.textContent = "UGX 0";
@@ -265,26 +289,27 @@ function updateCart() {
 }
 updateCart();
 
-shopGrid.addEventListener("click", (e) => {
+shopGrid?.addEventListener("click", (e) => {
   const btn = e.target.closest(".add-cart");
   if (!btn) return;
   const prod = PRODUCTS.find((p) => p.id === btn.dataset.id);
+  if (!prod) return;
   const existing = cart.find((c) => c.id === prod.id);
   if (existing) existing.qty += 1;
   else cart.push({ ...prod, qty: 1 });
   updateCart();
-  cartDrawer.classList.remove("hidden");
+  cartDrawer?.classList.remove("hidden");
 });
 
-cartItems.addEventListener("click", (e) => {
+cartItems?.addEventListener("click", (e) => {
   const btn = e.target.closest(".remove-cart");
   if (!btn) return;
   cart = cart.filter((i) => i.id !== btn.dataset.id);
   updateCart();
 });
 
-document.getElementById("cart-btn")?.addEventListener("click", () => cartDrawer.classList.remove("hidden"));
-document.getElementById("cart-close")?.addEventListener("click", () => cartDrawer.classList.add("hidden"));
+document.getElementById("cart-btn")?.addEventListener("click", () => cartDrawer?.classList.remove("hidden"));
+document.getElementById("cart-close")?.addEventListener("click", () => cartDrawer?.classList.add("hidden"));
 document.getElementById("checkout-whatsapp")?.addEventListener("click", () => {
   if (!cart.length) return;
   const lines = cart.map((i) => `- ${i.name} x${i.qty} (UGX ${(i.price * i.qty).toLocaleString()})`).join("\n");
@@ -304,6 +329,7 @@ function getActiveMediaList() {
 }
 
 function renderMediaStage() {
+  if (!mediaStage) return;
   const list = getActiveMediaList();
   mediaStage.innerHTML = list.map((src, idx) => {
     const mediaEl = activeMediaTab === "photos"
@@ -332,7 +358,7 @@ const lightboxNext = document.getElementById("lightbox-next");
 
 function renderLightboxSlide() {
   const list = getActiveMediaList();
-  if (!list.length) return;
+  if (!list.length || !lightboxContent) return;
   lightboxIndex = (lightboxIndex + list.length) % list.length;
   const src = encodeURI(list[lightboxIndex]);
   lightboxContent.innerHTML = activeMediaTab === "photos"
@@ -343,41 +369,41 @@ function renderLightboxSlide() {
 function openLightbox(index) {
   lightboxIndex = index;
   renderLightboxSlide();
-  lightbox.classList.remove("hidden");
+  lightbox?.classList.remove("hidden");
 }
 
 function closeLightbox() {
-  const vid = lightboxContent.querySelector("video");
+  const vid = lightboxContent?.querySelector("video");
   if (vid) vid.pause();
-  lightboxContent.innerHTML = "";
-  lightbox.classList.add("hidden");
+  if (lightboxContent) lightboxContent.innerHTML = "";
+  lightbox?.classList.add("hidden");
 }
 
-mediaStage.addEventListener("click", (e) => {
+mediaStage?.addEventListener("click", (e) => {
   const item = e.target.closest(".media-item");
   if (!item) return;
   openLightbox(Number(item.dataset.index));
 });
 
-lightboxClose.addEventListener("click", closeLightbox);
-lightboxPrev.addEventListener("click", (e) => { e.stopPropagation(); lightboxIndex -= 1; renderLightboxSlide(); });
-lightboxNext.addEventListener("click", (e) => { e.stopPropagation(); lightboxIndex += 1; renderLightboxSlide(); });
-lightbox.addEventListener("click", (e) => {
+lightboxClose?.addEventListener("click", closeLightbox);
+lightboxPrev?.addEventListener("click", (e) => { e.stopPropagation(); lightboxIndex -= 1; renderLightboxSlide(); });
+lightboxNext?.addEventListener("click", (e) => { e.stopPropagation(); lightboxIndex += 1; renderLightboxSlide(); });
+lightbox?.addEventListener("click", (e) => {
   if (e.target === lightbox || e.target === lightboxContent) closeLightbox();
 });
 
 document.addEventListener("keydown", (e) => {
-  if (lightbox.classList.contains("hidden")) return;
+  if (!lightbox || lightbox.classList.contains("hidden")) return;
   if (e.key === "Escape") closeLightbox();
   if (e.key === "ArrowLeft") { lightboxIndex -= 1; renderLightboxSlide(); }
   if (e.key === "ArrowRight") { lightboxIndex += 1; renderLightboxSlide(); }
 });
 
 let touchStartX = 0;
-lightboxContent.addEventListener("touchstart", (e) => {
+lightboxContent?.addEventListener("touchstart", (e) => {
   touchStartX = e.changedTouches[0].clientX;
 }, { passive: true });
-lightboxContent.addEventListener("touchend", (e) => {
+lightboxContent?.addEventListener("touchend", (e) => {
   const diff = e.changedTouches[0].clientX - touchStartX;
   if (Math.abs(diff) > 45) {
     lightboxIndex += diff < 0 ? 1 : -1;
@@ -386,25 +412,28 @@ lightboxContent.addEventListener("touchend", (e) => {
 }, { passive: true });
 
 // Achievements
-document.getElementById("achievements-grid").innerHTML = ACHIEVEMENTS.map((a) => `
-  <div class="ach-card"><div class="ach-stat">${a.stat}</div><p class="muted">${a.label}</p></div>
-`).join("");
+const achievementsGrid = document.getElementById("achievements-grid");
+if (achievementsGrid) {
+  achievementsGrid.innerHTML = ACHIEVEMENTS.map((a) => `
+    <div class="ach-card"><div class="ach-stat">${a.stat}</div><p class="muted">${a.label}</p></div>
+  `).join("");
+}
 
 // Contact Form
 document.getElementById("contact-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const status = document.getElementById("form-status");
   const action = e.target.getAttribute("action");
-  if (action.includes("YOUR_FORM_ID")) {
-    status.textContent = "Replace YOUR_FORM_ID in index.html with your Formspree ID to enable emails.";
+  if (!action || action.includes("YOUR_FORM_ID")) {
+    if (status) status.textContent = "Replace YOUR_FORM_ID in index.html with your Formspree ID to enable emails.";
     return;
   }
-  status.textContent = "Sending...";
+  if (status) status.textContent = "Sending...";
   try {
     const res = await fetch(action, { method: "POST", body: new FormData(e.target), headers: { Accept: "application/json" } });
-    status.textContent = res.ok ? "Message sent!" : "Could not send. Try again.";
+    if (status) status.textContent = res.ok ? "Message sent!" : "Could not send. Try again.";
     if (res.ok) e.target.reset();
   } catch {
-    status.textContent = "Network error. Please try again.";
+    if (status) status.textContent = "Network error. Please try again.";
   }
 });

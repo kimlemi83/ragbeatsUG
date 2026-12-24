@@ -3,19 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rah’s Al Ghul Records — Official Site</title>
+  <title>Rah's Al Ghul Records — Official Site</title>
   <link rel="icon" type="image/png" href="assets/logo/rag-logo-white.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Navigation -->
   <header class="top-bar">
-    <a href="#home" class="brand">
+    <a href="#home" class="brand" aria-label="Rah's Al Ghul Records Home">
       <img src="assets/logo/rag-logo-white.png" alt="Rah's Al Ghul Records" class="nav-logo" />
-      <span>RAH’S AL GHUL</span>
     </a>
 
-    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle Menu">☰</button>
 
     <nav id="nav-links" class="nav-links">
       <a href="#home">Home</a>
@@ -33,7 +31,6 @@
   </header>
 
   <main id="home">
-    <!-- Hero -->
     <section class="hero">
       <img
         src="assets/logo/rag-hero-beats.jpg"
@@ -57,7 +54,6 @@
       </div>
     </section>
 
-    <!-- New Releases -->
     <section id="releases" class="section">
       <div class="container">
         <div class="section-head">
@@ -80,26 +76,24 @@
       </div>
     </section>
 
-    <!-- Mini Audio Preview Bar -->
     <div id="audio-bar" class="audio-bar hidden">
       <div class="audio-meta">
         <strong id="player-title">Track Title</strong>
         <span id="player-artist">Artist</span>
       </div>
       <div class="audio-controls">
-        <button id="player-toggle" class="btn-green btn-sm">Pause</button>
+        <button id="player-toggle" class="btn-green btn-sm" type="button">Pause</button>
         <div class="progress-wrap"><div id="player-progress" class="progress-fill"></div></div>
-        <button id="player-close" class="icon-btn" aria-label="Close Player">✕</button>
+        <button id="player-close" class="icon-btn" type="button" aria-label="Close Player">✕</button>
       </div>
     </div>
 
-    <!-- About -->
     <section id="about" class="section section-alt">
       <div class="container narrow">
-        <h2>ABOUT RAH’S AL GHUL RECORDS</h2>
+        <h2>ABOUT RAH'S AL GHUL RECORDS</h2>
         <div class="green-rule"></div>
         <p class="lead">
-          Rah’s Al Ghul Records is an independent music label focused on cultivating authentic artistry, sonic innovation, and long-term creative growth. Built on a foundation of creative freedom and strategic vision, the label empowers artists to develop their own voice while delivering music that resonates across cultures and genres.
+          Rah's Al Ghul Records is an independent music label focused on cultivating authentic artistry, sonic innovation, and long-term creative growth. Built on a foundation of creative freedom and strategic vision, the label empowers artists to develop their own voice while delivering music that resonates across cultures and genres.
         </p>
         <div class="mv-grid">
           <div class="mv-card">
@@ -121,17 +115,15 @@
       </div>
     </section>
 
-    <!-- Artists & Leadership Roster -->
     <section id="artists" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>ROSTER &amp; LEADERSHIP</h2>
+          <h2>ROSTER & LEADERSHIP</h2>
         </div>
         <div id="roster-grid" class="roster-grid"></div>
       </div>
     </section>
 
-    <!-- Merch Shop -->
     <section id="shop" class="section section-alt">
       <div class="container">
         <div class="section-head">
@@ -141,11 +133,10 @@
       </div>
     </section>
 
-    <!-- Media: Videos & Photos -->
     <section id="media" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>VIDEOS &amp; PHOTOS</h2>
+          <h2>VIDEOS & PHOTOS</h2>
           <div class="filter-row">
             <button id="tab-photos" class="filter-btn active" data-media-tab="photos" type="button">Photos</button>
             <button id="tab-videos" class="filter-btn" data-media-tab="videos" type="button">Videos</button>
@@ -155,20 +146,18 @@
       </div>
     </section>
 
-    <!-- Achievements -->
     <section id="achievements" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>ACHIEVEMENTS &amp; MILESTONES</h2>
+          <h2>ACHIEVEMENTS & MILESTONES</h2>
         </div>
         <div id="achievements-grid" class="achievements-grid"></div>
       </div>
     </section>
 
-    <!-- Contact -->
     <section id="contact" class="section">
       <div class="container narrow">
-        <h2>CONTACT &amp; BOOKINGS</h2>
+        <h2>CONTACT & BOOKINGS</h2>
         <div class="green-rule"></div>
         <p class="muted">Reach out for bookings, features, beats, press, or merch inquiries.</p>
         <p class="contact-phone">
@@ -199,7 +188,7 @@
       <div class="footer-brand">
         <img src="assets/logo/rag-logo-white.png" alt="Rah's Al Ghul Records" class="footer-logo" />
         <div>
-          <strong>RAH’S AL GHUL RECORDS</strong>
+          <strong>RAH'S AL GHUL RECORDS</strong>
           <p class="muted">www.ragbeatsUG.com</p>
           <p class="muted">+256 789 851387 / +256 787 658349</p>
         </div>
@@ -210,22 +199,14 @@
         <a href="#shop">Shop</a>
         <a href="#contact">Contact</a>
       </div>
-      <p class="muted">© 2026 Rah’s Al Ghul Records. All rights reserved.</p>
+      <p class="muted">© 2026 Rah's Al Ghul Records. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Media Lightbox Viewer -->
-  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Media Viewer">
-    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close Viewer">✕</button>
-    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous">‹</button>
-    <div id="lightbox-content" class="lightbox-content"></div>
-    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next">›</button>
-  </div>
-
   <!-- Roster Bio Modal -->
-  <div id="bio-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div id="bio-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bio-name">
     <div class="modal-card">
-      <button id="bio-close" class="modal-close" aria-label="Close">✕</button>
+      <button id="bio-close" class="modal-close" type="button" aria-label="Close Profile">✕</button>
       <img id="bio-photo" class="modal-photo hidden" src="" alt="" />
       <p id="bio-role" class="eyebrow"></p>
       <h3 id="bio-name"></h3>
@@ -237,7 +218,7 @@
   <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Shopping Bag">
     <div class="cart-head">
       <h3>Your Bag</h3>
-      <button id="cart-close" class="icon-btn" aria-label="Close Cart">✕</button>
+      <button id="cart-close" class="icon-btn" type="button" aria-label="Close Bag">✕</button>
     </div>
     <div id="cart-items" class="cart-items"></div>
     <div class="cart-foot">
@@ -245,9 +226,17 @@
         <span>Total</span>
         <strong id="cart-total-price">UGX 0</strong>
       </div>
-      <button id="checkout-whatsapp" class="btn-green full">Order via WhatsApp</button>
+      <button id="checkout-whatsapp" class="btn-green full" type="button">Checkout on WhatsApp</button>
     </div>
   </aside>
+
+  <!-- Media Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Media Viewer">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close Viewer">✕</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous">‹</button>
+    <div id="lightbox-content" class="lightbox-content"></div>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next">›</button>
+  </div>
 
   <script src="script.js"></script>
 </body>

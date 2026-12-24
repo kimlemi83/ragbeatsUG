@@ -148,7 +148,7 @@ body {
 .product-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
 .product-price { color: var(--green); font-weight: 800; font-size: 1.05rem; }
 
-/* Media (matches .release-card hover outline & lift) */
+/* Media */
 .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
 .media-item {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -247,8 +247,12 @@ body {
   border-radius: 14px; max-width: 560px; width: 100%; padding: 2rem; max-height: 90vh; overflow-y: auto;
 }
 .modal-photo {
-  width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px;
+  width: 100%; max-height: 340px; object-fit: contain; object-position: 50% 15%;
+  background: #0b0e0c; border-radius: 10px;
   margin-bottom: 1.15rem; border: 1px solid var(--border); display: block;
+}
+.modal-photo.portrait-crop {
+  object-fit: cover; object-position: 50% 15%;
 }
 .modal-close { position: absolute; top: 1rem; right: 1rem; background: rgba(0,0,0,0.5); border: none; color: var(--text); width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; cursor: pointer; }
 .modal-text { margin-top: 0.9rem; color: #d4d4d8; white-space: pre-line; }
